@@ -1,0 +1,96 @@
+.titulo {
+  font-family: "Rubik Marker Hatch", system-ui;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+  /* font-weight: 400;
+  font-style: normal; */
+}
+
+body {
+    background: #C9D6FF;  /* fallback for old browsers */
+    background: -webkit-linear-gradient(to right, #E2E2E2, #C9D6FF);  /* Chrome 10-25, Safari 5.1-6 */
+    background: linear-gradient(to right, #E2E2E2, #C9D6FF); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+    color: #333;
+}
+
+.tarea_hecha {
+    text-decoration: line-through;
+    color: #a0a0a0;
+    font-style: italic;
+}
+
+.card {
+   border-radius: 15px;
+   box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+   border: none;
+   overflow: hidden;}
+
+.card-header {
+    background-color: #6a0dad;
+    color: black;
+    border-top-left-radius: 15px;
+    border-top-right-radius; 15px;
+    padding: 1rem 1.25rem;
+    font-size: 1.25rem;
+}
+
+.card-body {
+    padding: 1.5rem;
+}
+
+.btn-primary {
+    background-color: #6a0dad;
+    border-color: #6a0dad;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.bnt-primary:hover {
+    background-color: #5a0ca0;
+    border-color: #5a0ca0;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+.btn-info {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn-info:hover {
+    background-color: #138496;
+    border-color: #117a8b;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ced4da;
+}
+
+.fecha-badge {
+    background-color: #ffebcc;
+    color: #cc6600;
+    padding: .3em .6em
+    border-radius: .25rem;
+    font-size: 0.75em;
+    font-weight: bold;
+}
+
+.categoria-badge {
+   background-color: #cceeff;
+   color: #0066cc;
+   padding: .3em .6em;
+   border-radius: .25rem;
+   font-size: 0.75em;
+   font-weight: bold;
+}

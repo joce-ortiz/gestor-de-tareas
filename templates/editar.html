@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar tarea</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@4.5.2/dist/sketchy/bootstrap.min.css" integrity="sha384-RxqHG2ilm4r6aFRpGmBbGTjsqwfqHOKy1ArsMhHusnRO47jcGqpIQqlQK/kmGy9R" crossorigin="anonymous">
+</head>
+<body>
+    <main class="container p-4">
+        <div class="row">
+            <div class="col-md-6 offset-md-3"> <div class="card">
+                    <div class="card-header">
+                        Editar Tarea
+                    </div>
+                    <div class="card-body">
+                        <form action="/actualizar-tarea/{{ tarea.id }}" method="POST">
+                            <div class="form-group mb-4">
+                                <label for="contenido_tarea">Descripción:</label>
+                                <input type="text" id="contenido_tarea" name="contenido_tarea" class="form-control" value="{{ tarea.contenido }}" required>
+                            </div>
+                            <div class="form-group mb-4">
+                                <label for="fecha_limite">Fecha Límite:</label>
+                                <input type="date" id="fecha_limite" name="fecha_limite" class="form-control" value="{% if tarea.fecha_limite %}{{ tarea.fecha_limite.strftime('%Y-%m-%d') }}{% endif %}">
+                            </div>
+                            <div class="form-group mb-4">
+                                <label for="categoria" class="form-label">Categoría:</label>
+                                <input type="text" class="form-control" id="categoria" name="categoria" value="{{ tarea.categoria }}" >
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                Guardar Cambios
+                            </button>
+                            <a href="/" class="btn btn-secondary btn-block mt-2">Cancelar</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

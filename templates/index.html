@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>App Gestor de Tareas</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@4.5.2/dist/sketchy/bootstrap.min.css" integrity="sha384-RxqHG2ilm4r6aFRpGmBbGTjsqwfqHOKy1ArsMhHusnRO47jcGqpIQqlQK/kmGy9R" crossorigin="anonymous">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Permanent+Marker&family=Rubik+Broken+Fax&family=Rubik+Marker+Hatch&display=swap" rel="stylesheet">
+
+</head>
+<body>
+    <main class="container p-4">
+        <h1 class="display-4 text-center mt-4 titulo">APP DE GESTIÓN DE TAREAS</h1>
+
+        <div class="row">
+            <div class="col-md-4 offset-md-2 my-auto">
+                <div class="card">
+                    <div class="card-header">
+                        Crear Nueva Tarea
+                    </div>
+                    <div class="card-body">
+                        <form action="/crear-tarea" method="POST">
+                            <div class="form-group mb-4"> <label for="contenido_tarea">Descripción:</label>
+                                <input type="text" id="contenido_tarea" name="contenido_tarea" class="form-control" placeholder="Escribe tu nueva tarea aquí..." required>
+                            </div>
+                            <div class="form-group mb-4">
+                                <label for="fecha_limite">Fecha Límite:</label>
+                                <input type="date" id="fecha_limite" name="fecha_limite" class="form-control">
+                            </div>
+                            <div class="form-group mb-4">
+                                <label for="categoria" class="form-label">Categoría</label>
+                                <input type="text" id="categoria" name="categoria" class="form-control" placeholder="Ej: Trabajo, Personal, Estudio">
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle-fill me-2" viewBox="0 0 16 16">
+                                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3z"/>
+                                </svg>
+                                 Añadir Tarea
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 my-auto">
+                <div class="card mt-4 mt-md-0"> <div class="card-header">
+                        Mis Tareas Pendientes
+                    </div>
+                    <div class="card-body">
+                        {% if lista_de_tareas %}
+                        <ul class="list-group list-group-flush">
+                            {% for tarea in lista_de_tareas %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span class="{% if tarea.hecha %}tarea_hecha{% endif %}">
+                                    {{ tarea.contenido }}
+                                    {% if tarea.fecha_limite %}
+                                        <span class="ms-2 badge fecha-badge">Fecha Límite: {{ tarea.fecha_limite }}</span>
+                                    {% endif %}
+                                    {% if tarea.categoria %}
+                                        <span class="ms-2 badge categoria-badge">{{ tarea.categoria}}</span>
+                                    {% endif %}
+                                </span>
+                                <div>
+                                    <a href="/tarea-hecha/{{ tarea.id }}" style="text-decoration:none" title="Marcar como hecha/no hecha">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" fill="green" class="bi bi-check2-square" viewBox="0 0 16 16">
+  <path d="M3 14.5A1.5 1.5 0 0 1 1.5 13V3A1.5 1.5 0 0 1 3 1.5h8a.5.5 0 0 1 0 1H3a.5.5 0 0 0-.5.5v10a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V8a.5.5 0 0 1 1 0v5a1.5 1.5 0 0 1-1.5 1.5z"/>
+  <path d="m8.354 10.354 7-7a.5.5 0 0 0-.708-.708L8 9.293 5.354 6.646a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0"/>
+</svg>
+                                    </a>
+                                    <a href="/eliminar-tarea/{{ tarea.id }}" style="text-decoration:none" title="Eliminar tarea">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" fill="red" class="bi bi-trash" viewBox="0 0 16 16">
+                                        <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/>
+                                        <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/>
+                                    </svg>
+                                    </a>
+                                    <a href="/editar-tarea/{{ tarea.id }}" style="text-decoration:none" title="Editar tarea">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" fill="currentColor" class="bi bi-pencil-square" viewBox="0 0 16 16">
+                                        <path d="M15.502 1.94a.5.5 0 0 1 0 .706L14.459 3.69l-2-2L13.502.646a.5.5 0 0 1 .707 0l1.293 1.293zm-1.75 2.456-2-2L4.939 9.21a.5.5 0 0 0-.121.196l-.805 2.414a.25.25 0 0 0 .316.316l2.414-.805a.5.5 0 0 0 .196-.12l6.813-6.814z"/>
+                                        <path fill-rule="evenodd" d="M1 13.5A1.5 1.5 0 0 0 2.5 15h11a1.5 1.5 0 0 0 1.5-1.5v-6a.5.5 0 0 0-1 0v6a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5H9a.5.5 0 0 0 0-1H2.5A1.5 1.5 0 0 0 1 2.5z"/>
+                                    </svg>
+                                    </a>
+
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        {% else %}
+                        <p class="text-center text-muted">¡No hay tareas aún! Crea una.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
